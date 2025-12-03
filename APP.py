@@ -384,19 +384,21 @@ try:
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     )
 
+except Exception as e:
+    st.error(f"⚠️ 匯出過程發生錯誤：{e}")
 
 # 匯出錯誤紀錄
 if errors:
     try:
         with open("擷取錯誤紀錄.txt", "w", encoding="utf-8") as f:
             f.write("\n".join(errors))
-        print("📝 已匯出錯誤紀錄：擷取錯誤紀錄.txt")
+        st.success("📝 已匯出錯誤紀錄：擷取錯誤紀錄.txt")
     except Exception as e:
-        print(f"⚠️ 錯誤紀錄匯出失敗：{e}")
-
+        st.error(f"⚠️ 錯誤紀錄匯出失敗：{e}")
 # 關閉瀏覽器
 try:
     driver.quit()
     print("🛑 已關閉瀏覽器")
 except Exception as e:
     print(f"⚠️ 關閉瀏覽器時發生錯誤：{e}")
+
